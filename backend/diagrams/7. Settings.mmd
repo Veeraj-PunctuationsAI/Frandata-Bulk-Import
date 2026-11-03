@@ -1,0 +1,16 @@
+flowchart LR
+    S([Settings Page]) --> MT["Matching Tab"]
+    S --> UT["Users Tab"]
+
+    MT --> F["Fuzzy Match Threshold<br/>Slider 0-100%<br/>Default: 85%<br/>Minimum confidence score for a fuzzy match to count as an existing franchisee or unit"]
+
+    MT --> AI["AI Matching<br/>Toggle on or off<br/>When off, ambiguous records are always sent to Review for human decision"]
+
+    UT --> U1["View all users"]
+    UT --> U2["Create new user<br/>Name, Email, Password, Role"]
+    UT --> U3["Change user role"]
+    UT --> U4["Deactivate user"]
+
+    F --> ME["Controls Pass 3<br/>Fuzzy Match sensitivity"]
+
+    AI --> ME2["Controls whether Pass 4<br/>AI Review runs for ambiguous records"]

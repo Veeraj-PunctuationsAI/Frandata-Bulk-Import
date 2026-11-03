@@ -1,0 +1,39 @@
+# ── Base image ─────────────────────────────────────────────
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# ── Install system dependencies (ODBC) ─────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    gnupg \
+    unixodbc \
+    unixodbc-dev \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Install Microsoft ODBC Driver 18 ───────────────────────
+RUN curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg \
+    && curl -fsSL https://packages.microsoft.com/config/debian/12/prod.list \
+       > /etc/apt/sources.list.d/mssql-release.list \
+    && apt-get update \
+    && ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Install Python dependencies ────────────────────────────
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+# ── Copy application code ──────────────────────────────────
+COPY . .
+
+# ── Start Celery worker ────────────────────────────────────
+# --max-tasks-per-child=1 : the worker process exits and is replaced by
+# Celery after every task.  The OS unconditionally reclaims 100% of the
+# process RSS on exit, so memory ALWAYS returns to baseline regardless of
+# allocator fragmentation or any Python-level object still in scope.
+CMD ["celery", "-A", "app.tasks.celery_app.celery_app", "worker", \
+     "-Q", "import,apply", "--loglevel", "info", "-c", "2", \
+     "--max-tasks-per-child", "1"]

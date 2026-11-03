@@ -1,0 +1,18 @@
+flowchart TD
+    A([User clicks Apply to Database]) --> B{Choose apply scope}
+
+    B --> C[Brand Level\nAll approved records\nacross all projects for this brand]
+    B --> D[Project Level\nAll approved records\nin this upload only]
+    B --> E[Outcome Group\nFilter by outcome type\ne.g. only Existing Unit · Existing Franchisee\nwith Approved status]
+
+    C --> F[Records written to\nproduction database\nInsert or Update as appropriate]
+    D --> F
+    E --> F
+
+    F --> G{Does the brand have any\nremaining unreviewed or\nunapplied records?}
+    G -->|Yes| H[Brand stays in Brand List\nUser continues working]
+    G -->|No — all records reviewed\nand applied| I[Brand removed from Brand List\nwork is complete]
+
+    F --> J{Does the project have any\nremaining Pending records?}
+    J -->|Yes| K[Project stays Open\nUser can review remaining\npending records]
+    J -->|No| L[Project fully applied]

@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph Unit Address Outcomes
+        U1[Existing Unit · Existing Franchisee\nauto-approved]
+        U2[Existing Unit · New Franchisee\nauto-approved]
+        U3[New Unit · Existing Franchisee\nauto-approved]
+        U4[New Unit · New Franchisee\nauto-approved]
+        U5[Review\nneeds manual decision]
+    end
+
+    subgraph HQ Address Outcomes
+        H1[HQ Existing Address\nauto-approved]
+        H2[HQ New Address\nauto-approved]
+    end
+
+    subgraph Partial Update Outcomes
+        P1[Updated Phone]
+        P2[Updated Contact]
+        P3[New Contact]
+        P4[Existing Contact Updated]
+    end
+
+    subgraph How Outcome is Reached
+        M1[Exact Match → auto-approved]
+        M2[Normalized Match → auto-approved]
+        M3[Fuzzy Match above threshold → auto-approved]
+        M4[AI Resolved with high confidence → auto-approved]
+        M5[AI uncertain on new unit → auto-approved as New Unit]
+        M6[No confident match / ambiguous / AI uncertain\non existing unit → Review]
+    end

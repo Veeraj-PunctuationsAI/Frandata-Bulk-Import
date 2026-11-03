@@ -1,0 +1,14 @@
+flowchart TD
+    A([Brand XYZ has 2 separate uploads]) --> P1[Upload 1 — Project A\nRows 1–5 for Brand XYZ]
+    A --> P2[Upload 2 — Project B\nRows 6–10 for Brand XYZ]
+
+    P1 --> BV[Brand Module View\nfor Brand XYZ]
+    P2 --> BV
+
+    BV --> BV1[Shows all 10 records together\nmerged at brand level]
+    BV1 --> BV2[Review and approve at brand level\nacross both uploads]
+    BV1 --> BV3[Apply to database at brand level\naffects records from both projects]
+    BV3 --> BV4[Each record still tracks back\nto its originating project]
+    BV4 --> BV5{All records from\nboth projects applied?}
+    BV5 -->|Yes| BV6[Brand removed from Brand List]
+    BV5 -->|No| BV7[Brand remains in list]

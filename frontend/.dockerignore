@@ -1,0 +1,46 @@
+# Git files
+.git
+.gitignore
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+dist/
+build/
+target/
+coverage/
+
+# Environment files
+.env
+.env.*
+
+# Docker files (optional)
+Dockerfile
+docker-compose.yml
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Test files (optional)
+tests/

@@ -1,0 +1,50 @@
+services:
+
+  # ─────────────────────────────
+  # FastAPI API
+  # ─────────────────────────────
+  api:
+    build: .
+    container_name: fit_api
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+
+  # ─────────────────────────────
+  # Celery Worker (IMPORT queue)
+  # ─────────────────────────────
+  worker_import:
+    build: .
+    container_name: fit_worker_import
+    env_file: .env
+    volumes:
+      - .:/app
+    command: >
+      celery -A app.tasks.celery_app.celery_app worker
+      --loglevel=info
+      --queues=import
+      --concurrency=4
+      --hostname=import@%h
+
+  # ─────────────────────────────
+  # Celery Worker (APPLY queue)
+  # ─────────────────────────────
+  worker_apply:
+    build: .
+    container_name: fit_worker_apply
+    env_file: .env
+    volumes:
+      - .:/app
+    command: >
+      celery -A app.tasks.celery_app.celery_app worker
+      --loglevel=info
+      --queues=apply
+      --concurrency=2
+      --hostname=apply@%h

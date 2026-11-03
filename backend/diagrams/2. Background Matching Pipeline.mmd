@@ -1,0 +1,48 @@
+flowchart TD
+    A([Background Job Picks Up Project]) --> B[Parse & Deduplicate File<br/>Normalize Columns and Row Data]
+    B --> D{Upload Type?}
+
+    D -->|Unit Address| E[Load Unit Candidates from Database<br/>by Address, Company, Franchisee Name,<br/>Contact Name for the Given Brand]
+
+    D -->|HQ Address| F[Load HQ Candidates from Database<br/>by HQ Address and Brand]
+
+    D -->|Partial Update| G[Load Candidates Based on Template<br/>e.g. Direct ID, Company Name, or Address]
+
+    E --> RULES
+    F --> RULES
+    G --> RULES
+
+    RULES[Evaluate Rules in Priority Order<br/>Unit Address: 45 Rules<br/>HQ Address: 6 Rules<br/>Partial Update: Template-Specific Rules]
+
+    RULES --> P1[Pass 1 – Raw Exact Match<br/>Lowercase and Collapse Whitespace]
+
+    P1 -->|Matched| SAVE
+    P1 -->|No Match| P2[Pass 2 – Normalized Exact Match<br/>Expand Abbreviations, Strip Punctuation]
+
+    P2 -->|Matched| SAVE
+    P2 -->|No Match| P3[Pass 3 – Fuzzy Match<br/>RapidFuzz Similarity Scoring]
+
+    P3 -->|Score ≥ Fuzzy Match Threshold| SAVE
+    P3 -->|Score Below Threshold<br/>but Close Candidates Exist| AI_ON
+
+    AI_ON{AI Matching Enabled<br/>in Settings?}
+
+
+    AI_ON{AI Matching Enabled<br/>in Settings?}
+
+    AI_ON -->|No| REV[Outcome: New Record with auto-approved Status]
+
+    AI_ON -->|Yes| AI2{Outcome = New Unit<br/>and Borderline Address Match<br/>Score 75–94 Exists?}
+
+    AI2 -->|No| REV
+
+    AI2 -->|Yes| AID{AI Decision}
+
+    AID -->|Existing Unit<br/>High Confidence| SAVE
+    AID -->|New Unit<br/>Low Confidence| SAVE
+
+    SAVE{Outcome Saved to Matched Records Table<br/>Project Status Set to Review}
+
+    REV --> SAVE
+
+    SAVE --> N([Records Ready for Human Review])

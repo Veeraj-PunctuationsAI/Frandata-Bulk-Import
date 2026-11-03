@@ -1,0 +1,77 @@
+flowchart TD
+
+    %% USER ENTRY
+    A([FRANdata Team User]) --> B[Upload Excel File]
+
+    %% UPLOAD TYPE
+    B --> C{Select Upload Type}
+
+    C --> C1[Unit Address Upload]
+    C --> C2[HQ Address Upload]
+    C --> C3[Partial Update Upload]
+
+    %% VALIDATION
+    C1 & C2 & C3 --> D[Validate File<br/>Template • Required Fields<br/>Duplicates • File Integrity]
+
+    D -->|Validation Errors| D1[Return Errors to User]
+
+    D -->|Valid File| E[Create Project]
+
+    %% MATCHING ENGINE
+    E --> F[Automated Matching Engine]
+
+    F --> F1[Exact Match Rules]
+    F1 --> F2[Fuzzy Similarity Matching]
+    F2 --> F3[AI-Assisted Evaluation<br/>for ambiguous records]
+
+    %% OUTCOMES
+    F3 --> G{Match Confidence}
+
+    %% AUTO APPROVE
+    G -->|High Confidence| G1[Auto Approve Record<br/>No human review required]
+
+    %% HUMAN REVIEW
+    G -->|Medium / Low Confidence| G2[Send to Human Review Queue]
+
+    %% REVIEW ACTIONS
+    G2 --> H1[Approve]
+    G2 --> H2[Edit & Approve]
+    G2 --> H3[Reject]
+    G2 --> H4[Skip / Leave Pending]
+
+    %% STATUS
+    G1 --> I[Project maintains live counts<br/>Auto Approved • Approved<br/>Pending • Rejected • Skipped]
+
+    H1 --> I
+    H2 --> I
+    H3 --> I
+    H4 --> I
+
+    %% APPLY
+    I --> J{Apply to Database}
+
+    J --> J1[Apply by Brand<br/>All approved records<br/>across uploads]
+
+    J --> J2[Apply by Project<br/>Approved records from<br/>current upload]
+
+    J --> J3[Apply by Outcome Group<br/>Example: Existing Unit only]
+
+    %% DATABASE
+    J1 & J2 & J3 --> K[Insert / Update<br/>Production Database]
+
+    %% EXAMPLE
+    K --> EX1[Example:<br/>10 uploaded records<br/>4 auto approved<br/>2 manually approved<br/>4 still pending]
+
+    %% PROJECT STATE
+    EX1 --> L{Pending Records Remaining?}
+
+    L -->|Yes| M[Project remains Open<br/>Users continue reviewing later]
+
+    L -->|No| N[Project marked Complete]
+
+    %% BRAND STATE
+    N --> O{Any unapplied records<br/>remaining for this brand?}
+
+    O -->|Yes| P[Brand remains visible<br/>in active work queue]
+
+    O -->|No| Q[Brand removed from<br/>active work queue]

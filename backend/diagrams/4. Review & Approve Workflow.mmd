@@ -1,0 +1,23 @@
+flowchart TD
+    A([Project Status: Review]) --> B{Choose View}
+
+    B --> P[Project View\nRecords from this upload only]
+    B --> BR[Brand View\nAll records across all uploads\nfor this brand — merged together]
+
+    P --> R[Open a record that needs review]
+    BR --> R
+
+    R --> R0[Read AI notes and\nmatching reasoning]
+    R0 --> R1{Take action}
+    R1 --> R1a[Approve\nAccept the matched outcome as-is]
+    R1 --> R1b[Edit incoming row fields\nthen Approve\ne.g. correct address typo\nor update contact name]
+    R1 --> R1c[Reject\nDo not apply this record]
+    R1 --> R1d[Skip\nLeave for later]
+
+    R1a & R1b & R1c --> CP{All records reviewed?\nNo records left as Pending}
+    R1d --> CP
+
+    CP -->|Yes| CPY[Project marked as Completed]
+    CP -->|No| CPN[Project remains Open\nUser can continue reviewing\npending records later]
+
+    CPY & CPN --> AD[User chooses to Apply to Database]
