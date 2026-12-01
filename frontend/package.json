@@ -5,7 +5,13 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "e2e": "playwright test",
+    "e2e:headed": "playwright test --headed",
+    "e2e:ui": "playwright test --ui",
+    "e2e:live": "playwright test",
+    "e2e:report": "playwright show-report e2e-report",
+    "e2e:summary": "..\\backend\\.venv\\Scripts\\python ..\\backend\\scripts\\test_report.py e2e-report/junit.xml e2e-report/summary.html"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
@@ -70,6 +76,7 @@
     "zustand": "5.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "@tailwindcss/vite": "4.1.12",
     "@types/node": "^25.5.0",
     "@types/react-dom": "^19.2.3",

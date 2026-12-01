@@ -23,3 +23,10 @@ frontend/dist/
 # Office lock files
 .~lock.*#
 ~$*
+
+# Test reports
+backend/reports/
+
+# Playwright
+frontend/e2e-report/
+frontend/test-results/
