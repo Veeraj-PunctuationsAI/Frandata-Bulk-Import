@@ -1,0 +1,65 @@
+# Rules included in the next test run.
+# Put a # at the start of a line to skip that rule.
+# Remove the # to include a rule again.
+# The four fields varied on every included rule are:
+#   HQ phone, Contact name, Unit company name, Address
+# Each rule gets one row with all four filled, one row for each single blank,
+# and one row for each pair of blanks.
+# Every one of those rows is repeated for four match passes:
+#   exact (the live value, unchanged)
+#   normalized (St/Street, LLC/L.L.C., first-last swapped, phone formatting)
+#   fuzzy (a small typo still at or above the fuzzy threshold)
+#   ai (similar text in the 75-to-threshold band that is sent to AI)
+
+# ── Unit address ────────────────────────────────────────────
+# Rule 1
+# Rule 2
+# Rule 3
+# Rule 4
+# Rule 5
+# Rule 6
+# Rule 7
+# Rule 8
+# Rule 11
+# Rule 12
+# Rule 13
+# Rule 18
+# Rule 19
+# Rule 22
+# Rule 23
+# Rule 24
+# Rule 25
+# Rule 27
+# Rule 29
+# Rule 30
+# Rule 31
+# Rule 32
+# Rule 34
+# Rule 35
+# Rule 35 multi
+# Rule 36
+# Rule 37
+# Rule 38
+# Rule 41
+# Rule 50
+# Rule 50 blank-company
+
+# ── Headquarters ────────────────────────────────────────────
+# HQ rule 1
+# HQ rule 2
+# HQ rule 3
+# HQ rule 4
+# HQ rule 5
+# HQ rule 6
+
+# ── Partial update ──────────────────────────────────────────
+# partial phone_by_address
+# partial phone_by_unit_id
+# partial units_for_franchisee existing
+# partial units_for_franchisee new
+# partial contact_social
+# partial contact_by_id
+# partial contacts_for_franchisee existing
+# partial contacts_for_franchisee new
+# partial contacts_by_company existing
+# partial contacts_by_company new

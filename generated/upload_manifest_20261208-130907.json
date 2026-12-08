@@ -1,0 +1,65 @@
+[
+  {
+    "file": "unit_address_rules_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073916-45C2EC",
+    "task_id": "95876462-69e6-40f6-a2e8-d12f136b945b",
+    "type": "unit_address",
+    "sub_type": null
+  },
+  {
+    "file": "hq_address_rules_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073918-A4B844",
+    "task_id": "883a960c-3c05-4342-a9be-81bedeaf51ce",
+    "type": "hq_address",
+    "sub_type": null
+  },
+  {
+    "file": "partial_phone_by_address_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073920-C210C2",
+    "task_id": "eb61d718-66e7-4b38-846b-bd1c69bd1733",
+    "type": "partial_update",
+    "sub_type": "phone_by_address"
+  },
+  {
+    "file": "partial_phone_by_unit_id_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073922-C017BB",
+    "task_id": "7b037ca3-6fee-443b-a42b-eb12b326bfba",
+    "type": "partial_update",
+    "sub_type": "phone_by_unit_id"
+  },
+  {
+    "file": "partial_units_for_franchisee_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073924-80FF0E",
+    "task_id": "d4f0820d-4ce9-4762-a95f-34e0dae755e3",
+    "type": "partial_update",
+    "sub_type": "units_for_franchisee"
+  },
+  {
+    "file": "partial_contact_social_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073925-0F303D",
+    "task_id": "828cfd04-a6c9-47eb-91e9-ccf56095710a",
+    "type": "partial_update",
+    "sub_type": "contact_social"
+  },
+  {
+    "file": "partial_contact_by_id_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073927-3BA926",
+    "task_id": "f2aa940a-d505-4bd2-aa56-d4aeafb4c0e9",
+    "type": "partial_update",
+    "sub_type": "contact_by_id"
+  },
+  {
+    "file": "partial_contacts_for_franchisee_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073929-957804",
+    "task_id": "4651e801-19b1-4bf0-89d0-5ade321d46bb",
+    "type": "partial_update",
+    "sub_type": "contacts_for_franchisee"
+  },
+  {
+    "file": "partial_contacts_by_company_20261208-130907.xlsx",
+    "project_id": "PROJ-20261208-073931-DF49EF",
+    "task_id": "d2a32b20-c806-445a-a22f-0c46e486384a",
+    "type": "partial_update",
+    "sub_type": "contacts_by_company"
+  }
+]
